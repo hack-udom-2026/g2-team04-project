@@ -3,18 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fit Life</title>
+  <title>FITPULSE THAILAND | ปลดล็อกศักยภาพร่างกาย สร้างหุ่นในฝันใน 30 วัน</title>
+  <meta name="description" content="FITPULSE THAILAND — โปรแกรมออกกำลังกายและโภชนาการที่ออกแบบมาเพื่อคนไทยโดยเฉพาะ เล่นได้ทั้งที่บ้านและยิม พร้อมเครื่องคำนวณค่า BMI และ TDEE ฟรี">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 46 C16 36 8 28 8 19 C8 12 13 8 19 8 C24 8 28 10 32 15 C36 10 40 8 45 8 C51 8 56 12 56 19 C56 28 48 36 32 46 Z' fill='%23CCFF00'/%3E%3Cpath d='M4 26 H20 L25 16 L33 36 L40 26 H60' stroke='%230D0D0D' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Fit Life</h1>
 
-  <form id="add-form">
-    <input id="exercise-name" type="text" placeholder="ชื่อการออกกำลังกาย">
-    <button type="submit">เพิ่ม</button>
-  </form>
+  <nav class="navbar">
+    <a href="#home" class="brand">FIT<span>PULSE</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="เปิด-ปิดเมนู">☰</button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#home">หน้าแรก</a></li>
+      <li><a href="#programs">โปรแกรมฝึก</a></li>
+      <li><a href="#calculator">คำนวณสุขภาพ</a></li>
+      <li><a href="#pricing">แพ็กเกจ</a></li>
+      <li><a href="#reviews">รีวิว</a></li>
+      <li><button class="btn btn-primary btn-small" id="trialButton">ทดลองเล่นฟรี 7 วัน</button></li>
+    </ul>
+  </nav>
 
-  <ul id="exercise-list"></ul>
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-badge">แพลตฟอร์มฟิตเนสออนไลน์สำหรับคนไทย</p>
+      <h1>ปลดล็อกศักยภาพร่างกาย<br><span class="neon-text">สร้างหุ่นในฝันใน 30 วัน</span></h1>
+      <p class="hero-sub">โปรแกรมออกกำลังกายและโภชนาการที่ออกแบบมาเพื่อคนไทยโดยเฉพาะ เล่นได้ทั้งที่บ้านและยิม</p>
+      <div class="hero-buttons">
+        <a href="#pricing" class="btn btn-primary">เริ่มต้นใช้งานฟรี</a>
+        <a href="#calculator" class="btn btn-ghost">คำนวณค่า BMI ของคุณ</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">15,000+</span>
+          <span class="stat-label">สมาชิกทั่วประเทศ</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">โปรแกรมคลาสฝึก</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">30+</span>
+          <span class="stat-label">เทรนเนอร์มืออาชีพ</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="programs">
+    <h2 class="section-title">โปรแกรมการออกกำลังกาย</h2>
+    <p class="section-sub">เลือกโปรแกรมที่เหมาะกับเป้าหมาย สลับได้ทุกเมื่อ ไม่มีอุปกรณ์ก็เริ่มได้</p>
+    <div class="card-grid">
+
+      <article class="program-card">
+        <svg class="program-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="25" y="29" width="14" height="6" fill="#B3B3B3"/>
+          <rect x="19" y="23" width="6" height="18" rx="3" fill="#CCFF00"/>
+          <rect x="9" y="17" width="6" height="30" rx="3" fill="#B3B3B3"/>
+          <rect x="39" y="23" width="6" height="18" rx="3" fill="#CCFF00"/>
+          <rect x="49" y="17" width="6" height="30" rx="3" fill="#B3B3B3"/>
+        </svg>
+        <div class="card-badges">
+          <span class="badge-level level-mid">ระดับกลาง</span>
+          <span class="badge-time">45 นาที/วัน</span>
+        </div>
+        <h3>เวทเทรนนิ่ง</h3>
+        <p class="card-en">Strength &amp; Hypertrophy</p>
+        <p class="card-desc">เน้นสร้างกล้ามเนื้อและเพิ่มการเผาผลาญ ปรับได้ทั้งเล่นที่บ้านด้วยดัมเบลหรือเทรนหนักที่ยิม</p>
+      </article>
+
+      <article class="program-card">
+        <svg class="program-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M2 29 H9 M4 36 H9" stroke="#CCFF00" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M13 44 L13 29 Q13 25 17 25 Q22 25 25 30 L29 36 L33 32 Q35 30 38 31 L53 44 Z" fill="#B3B3B3"/>
+          <rect x="8" y="44" width="48" height="10" rx="5" fill="#CCFF00"/>
+          <path d="M20 41 Q28 36 38 40" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="card-badges">
+          <span class="badge-level level-all">ทุกระดับ</span>
+          <span class="badge-time">30 นาที/วัน</span>
+        </div>
+        <h3>คาร์ดิโอเผาผลาญไขมัน</h3>
+        <p class="card-en">HIIT &amp; Cardio</p>
+        <p class="card-desc">เบิร์นไขมันสูงสุดในเวลาอันสั้น ท่าเทรนสลับจังหวะเร็ว-ช้า เหมาะกับคนที่เวลาน้อย</p>
+      </article>
+
+      <article class="program-card">
+        <svg class="program-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="24" y="34" width="34" height="8" rx="4" fill="#CCFF00"/>
+          <circle cx="20" cy="38" r="11" fill="#B3B3B3"/>
+          <circle cx="20" cy="38" r="6" fill="#1A1A1A"/>
+          <circle cx="20" cy="38" r="2.75" fill="#CCFF00"/>
+        </svg>
+        <div class="card-badges">
+          <span class="badge-level level-start">ระดับเริ่มต้น</span>
+          <span class="badge-time">40 นาที/วัน</span>
+        </div>
+        <h3>โยคะและยืดเหยียด</h3>
+        <p class="card-en">Yoga &amp; Mobility</p>
+        <p class="card-desc">เพิ่มความยืดหยุ่น ลดอาการออฟฟิศซินโดรม ฟื้นตัวไว จิตใจสงบ นอนหลับดีขึ้น</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="calculator">
+    <h2 class="section-title">เครื่องมือคำนวณสุขภาพ</h2>
+    <p class="section-sub">กรอกข้อมูลง่ายๆ รู้ทันทีว่าค่า BMI อยู่เกณฑ์ไหน และร่างกายต้องการพลังงานวันละเท่าไร (TDEE)</p>
+    <div class="calc-wrap">
+
+      <form id="calcForm" class="calc-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="gender">เพศ</label>
+            <select id="gender">
+              <option value="male">ชาย</option>
+              <option value="female">หญิง</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="age">อายุ (ปี)</label>
+            <input type="number" id="age" min="1" max="120" placeholder="เช่น 25" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="weight">น้ำหนัก (กก.)</label>
+            <input type="number" id="weight" min="1" max="300" step="0.1" placeholder="เช่น 65" required>
+          </div>
+          <div class="form-field">
+            <label for="height">ส่วนสูง (ซม.)</label>
+            <input type="number" id="height" min="50" max="250" step="0.1" placeholder="เช่น 170" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="activity">ระดับการออกกำลังกาย</label>
+          <select id="activity">
+            <option value="1.2">ไม่ออกกำลังกาย</option>
+            <option value="1.375" selected>ออกกำลังกาย 1-3 วัน/สัปดาห์</option>
+            <option value="1.55">ออกกำลังกาย 3-5 วัน/สัปดาห์</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">คำนวณผลลัพธ์</button>
+      </form>
+
+      <div class="result-placeholder" id="resultPlaceholder">
+        <p>ผลลัพธ์จะแสดงที่นี่<br>กรอกข้อมูลแล้วกดปุ่มคำนวณผลลัพธ์</p>
+      </div>
+
+      <div class="result-card" id="resultCard" hidden>
+        <div class="result-stats">
+          <div class="result-box">
+            <span class="result-label">ค่า BMI</span>
+            <span class="result-value" id="bmiValue">-</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">TDEE (kcal/วัน)</span>
+            <span class="result-value" id="tdeeValue">-</span>
+          </div>
+        </div>
+        <div class="status-bar" id="statusBar">
+          <span id="statusText">-</span>
+        </div>
+        <p class="result-advice" id="adviceText">-</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="section-title">แพ็กเกจราคา</h2>
+    <p class="section-sub">เริ่มฟรีก่อนได้ อัปเกรดเมื่อพร้อม ยกเลิกได้ทุกเมื่อ ไม่มีสัญญาผูกมัด</p>
+    <div class="pricing-grid">
+
+      <article class="price-card">
+        <h3>Starter</h3>
+        <p class="price"><span class="price-amount">0</span> บาท</p>
+        <p class="price-note">ฟรีตลอดชีพ</p>
+        <ul class="feature-list">
+          <li>โปรแกรมฝึกพื้นฐาน 10+ คลาส</li>
+          <li>วิดีโอสาธิตท่าบริหารทุกท่า</li>
+          <li>เครื่องคำนวณ BMI และ TDEE</li>
+          <li>บทความสุขภาพและโภชนาการ</li>
+        </ul>
+        <button class="btn btn-ghost btn-full plan-button" data-plan="Starter">เริ่มต้นฟรี</button>
+      </article>
+
+      <article class="price-card featured">
+        <span class="popular-badge">ยอดนิยม</span>
+        <h3>Pro</h3>
+        <p class="price"><span class="price-amount">490</span> บาท/เดือน</p>
+        <p class="price-note">คุ้มที่สุดสำหรับคนที่จริงจัง</p>
+        <ul class="feature-list">
+          <li>ครบทุกอย่างของแพ็กเกจ Starter</li>
+          <li>โปรแกรมฝึกครบ 200+ คลาส</li>
+          <li>แผนโภชนาการเฉพาะสำหรับคนไทย</li>
+          <li>ตารางฝึกรายสัปดาห์อัตโนมัติ</li>
+          <li>คลาสใหม่อัปเดตทุกเดือน</li>
+        </ul>
+        <button class="btn btn-primary btn-full plan-button" data-plan="Pro">เลือกแพ็กเกจ Pro</button>
+      </article>
+
+      <article class="price-card">
+        <h3>VIP</h3>
+        <p class="price"><span class="price-amount">1,290</span> บาท/เดือน</p>
+        <p class="price-note">เหมือนมีเทรนเนอร์ส่วนตัว</p>
+        <ul class="feature-list">
+          <li>ครบทุกอย่างของแพ็กเกจ Pro</li>
+          <li>เทรนเนอร์ส่วนตัวตอบแชททุกวัน</li>
+          <li>โปรแกรมออกแบบเฉพาะตัว</li>
+          <li>ประเมินและสรุปผลรายเดือน</li>
+          <li>คลาสสดออนไลน์ไม่จำกัด</li>
+        </ul>
+        <button class="btn btn-ghost btn-full plan-button" data-plan="VIP">เลือกแพ็กเกจ VIP</button>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2 class="section-title">รีวิวจากผู้ใช้งานจริง</h2>
+    <p class="section-sub">เสียงจากสมาชิกที่ออกกำลังกายกับเราจริง</p>
+    <div class="review-grid">
+
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"ลดน้ำหนักไป 8 กก. ใน 2 เดือน แผนอาหารใช้เมนูไทยที่หาได้ทั่วไป ทำตามได้จริงแม้จะทำงานประจำ"</p>
+        <div class="review-person">
+          <span class="avatar">ออม</span>
+          <div>
+            <p class="review-name">คุณออม · 32 ปี</p>
+            <p class="review-plan">สมาชิกแพ็กเกจ Pro · เวลา 4 เดือน</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"หลังคลอดกลับมาฟิตได้ใน 4 เดือน เทรนเนอร์แก้โปรแกรมให้ตามช่วงชีวิตจริงๆ ไม่ต้องอดอาหารเลย"</p>
+        <div class="review-person">
+          <span class="avatar">เบียร์</span>
+          <div>
+            <p class="review-name">คุณเบียร์ · 29 ปี</p>
+            <p class="review-plan">สมาชิกแพ็กเกจ VIP · เวลา 6 เดือน</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">★★★★<span class="dim-star">★</span></div>
+        <p class="review-text">"เริ่มจากแพ็กเกจฟรีก่อน ชอบคลาสโยคะมาก อาการออฟฟิศซินโดรมทุเลาขึ้นชัดเจน กำลังอัป Pro ต่อ"</p>
+        <div class="review-person">
+          <span class="avatar">แพร</span>
+          <div>
+            <p class="review-name">คุณแพร · 26 ปี</p>
+            <p class="review-plan">สมาชิกแพ็กเกจ Starter · เวลา 2 เดือน</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#home" class="brand">FIT<span>PULSE</span></a>
+        <p>แพลตฟอร์มฟิตเนสออนไลน์สำหรับคนไทย ออกกำลังกายได้ทุกที่ ทุกเวลา</p>
+      </div>
+      <div class="footer-contact">
+        <h4>ติดต่อเรา</h4>
+        <p>อีเมล: support@fitpulse.co.th</p>
+        <p>โทร: 02-123-4567</p>
+        <p>ที่อยู่: กรุงเทพมหานคร</p>
+      </div>
+      <div class="footer-social">
+        <h4>ติดตามเรา</h4>
+        <a href="#" class="social-link">Facebook</a>
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">YouTube</a>
+        <a href="#" class="social-link">TikTok</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>รับตารางออกกำลังกายฟรี</h4>
+        <p>กรอกอีเมลรับตารางฝึก 7 วันสำหรับมือใหม่ ฟรีทันที</p>
+        <form id="emailForm" class="email-form">
+          <input type="email" id="emailInput" placeholder="อีเมลของคุณ" required>
+          <button type="submit" class="btn btn-primary">รับตารางฟรี</button>
+        </form>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 FITPULSE THAILAND — โปรเจกต์ของทีม G2 (Hackathon Camp)</p>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="ปิดหน้าต่าง">×</button>
+      <div class="modal-icon">✓</div>
+      <h3 id="modalTitle">-</h3>
+      <p id="modalMessage">-</p>
+      <button class="btn btn-primary" id="modalOk">เข้าใจแล้ว</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

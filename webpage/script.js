@@ -1,71 +1,144 @@
-const exercises = ["คาร์ดิโอ", "เวทเทรนนิ่ง", "ยืดเหยียด"];
+const navToggle = document.getElementById("navToggle");
+const navMenu = document.getElementById("navMenu");
+const modalOverlay = document.getElementById("modalOverlay");
+const modalTitle = document.getElementById("modalTitle");
+const modalMessage = document.getElementById("modalMessage");
 
-const form = document.getElementById("add-form");
-const nameInput = document.getElementById("exercise-name");
-const list = document.getElementById("exercise-list");
-
-function saveEdit(index, li) {
-  const input = li.querySelector("input");
-  const name = input.value.trim();
-  if (name === "") return;
-  exercises[index] = name;
-  render();
-}
-
-function startEdit(index, li) {
-  li.innerHTML = "";
-
-  const input = document.createElement("input");
-  input.type = "text";
-  input.value = exercises[index];
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") saveEdit(index, li);
-  });
-
-  const saveButton = document.createElement("button");
-  saveButton.textContent = "บันทึก";
-  saveButton.addEventListener("click", () => saveEdit(index, li));
-
-  li.appendChild(input);
-  li.appendChild(saveButton);
-  input.focus();
-}
-
-function render() {
-  list.innerHTML = "";
-  exercises.forEach((name, index) => {
-    const li = document.createElement("li");
-
-    const text = document.createElement("span");
-    text.textContent = name;
-
-    const editButton = document.createElement("button");
-    editButton.textContent = "แก้ไข";
-    editButton.className = "edit-button";
-    editButton.addEventListener("click", () => startEdit(index, li));
-
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "ลบ";
-    deleteButton.className = "delete-button";
-    deleteButton.addEventListener("click", () => {
-      exercises.splice(index, 1);
-      render();
-    });
-
-    li.appendChild(text);
-    li.appendChild(editButton);
-    li.appendChild(deleteButton);
-    list.appendChild(li);
-  });
-}
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const name = nameInput.value.trim();
-  if (name === "") return;
-  exercises.push(name);
-  nameInput.value = "";
-  render();
+navToggle.addEventListener("click", () => {
+  navMenu.classList.toggle("open");
 });
 
-render();
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const href = link.getAttribute("href");
+    if (href === "#") {
+      event.preventDefault();
+      return;
+    }
+    const target = document.querySelector(href);
+    if (!target) return;
+    event.preventDefault();
+    navMenu.classList.remove("open");
+    target.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+function showModal(title, message) {
+  modalTitle.textContent = title;
+  modalMessage.textContent = message;
+  modalOverlay.classList.add("open");
+}
+
+function closeModal() {
+  modalOverlay.classList.remove("open");
+}
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalOk").addEventListener("click", closeModal);
+
+modalOverlay.addEventListener("click", (event) => {
+  if (event.target === modalOverlay) closeModal();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeModal();
+});
+
+document.getElementById("trialButton").addEventListener("click", () => {
+  showModal(
+    "ขอบคุณที่สนใจทดลองเล่นฟรี!",
+    "ระบบทดลองใช้งานฟรี 7 วันกำลังถูกพัฒนา ทีมงานจะติดต่อกลับโดยเร็ว (ข้อความนี้เป็นการแจ้งเตือนจำลอง)"
+  );
+});
+
+document.querySelectorAll(".plan-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const plan = button.dataset.plan;
+    showModal(
+      "ยืนยันการสมัครแพ็กเกจ " + plan,
+      "ระบบได้รับคำขอสมัครแพ็กเกจ " + plan + " เรียบร้อยแล้ว นี่เป็นข้อความจำลองระหว่างพัฒนาระบบสมาชิก"
+    );
+  });
+});
+
+document.getElementById("emailForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const emailInput = document.getElementById("emailInput");
+  const email = emailInput.value.trim();
+  if (email === "" || !email.includes("@")) return;
+  showModal(
+    "ส่งตารางออกกำลังกายแล้ว!",
+    "เราจะส่งตารางฝึก 7 วันสำหรับมือใหม่ไปที่ " + email + " ให้เร็วที่สุด (ข้อความจำลอง)"
+  );
+  emailInput.value = "";
+});
+
+const calcForm = document.getElementById("calcForm");
+const resultCard = document.getElementById("resultCard");
+const resultPlaceholder = document.getElementById("resultPlaceholder");
+
+calcForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const gender = document.getElementById("gender").value;
+  const age = Number(document.getElementById("age").value);
+  const weight = Number(document.getElementById("weight").value);
+  const heightCm = Number(document.getElementById("height").value);
+  const activity = Number(document.getElementById("activity").value);
+
+  if (!Number.isFinite(age) || age <= 0 || !Number.isFinite(weight) || weight <= 0 || !Number.isFinite(heightCm) || heightCm <= 0) return;
+
+  const heightM = heightCm / 100;
+  const bmi = weight / (heightM * heightM);
+  const bmr = 10 * weight + 6.25 * heightCm - 5 * age + (gender === "male" ? 5 : -161);
+  const tdee = bmr * activity;
+
+  const info = getBmiInfo(bmi);
+
+  document.getElementById("bmiValue").textContent = bmi.toFixed(1);
+  document.getElementById("tdeeValue").textContent = Math.round(tdee).toLocaleString();
+  document.getElementById("statusBar").className = "status-bar " + info.statusClass;
+  document.getElementById("statusText").textContent = info.label;
+  document.getElementById("adviceText").textContent = info.advice + " " + getCalorieTip(tdee, bmi);
+
+  resultPlaceholder.hidden = true;
+  resultCard.hidden = false;
+});
+
+function getBmiInfo(bmi) {
+  if (bmi < 18.5) {
+    return {
+      label: "ผอมเกินไป (ต่ำกว่า 18.5)",
+      statusClass: "status-orange",
+      advice: "น้ำหนักน้อยกว่าเกณฑ์ แนะนำโปรแกรมเวทเทรนนิ่ง 3 วัน/สัปดาห์ คู่กับอาหารโปรตีนสูง เพื่อสร้างกล้ามเนื้อและเพิ่มน้ำหนักให้พอดี",
+    };
+  }
+  if (bmi < 23) {
+    return {
+      label: "สมส่วน (18.5 - 22.9)",
+      statusClass: "status-green",
+      advice: "เก่งมาก! รูปร่างอยู่ในเกณฑ์ปกติ แนะนำสลับเวทเทรนนิ่งกับคาร์ดิโอ 2-3 ครั้ง/สัปดาห์ เพื่อรักษาสมดุลและเพิ่มความแข็งแรง",
+    };
+  }
+  if (bmi < 25) {
+    return {
+      label: "น้ำหนักเกิน (23.0 - 24.9)",
+      statusClass: "status-yellow",
+      advice: "เริ่มมีน้ำหนักเกินเกณฑ์ แนะนำคาร์ดิโอ HIIT 3 วัน/สัปดาห์ ควบคู่กับการคุมอาหาร เพื่อกลับเข้าเกณฑ์ปกติ",
+    };
+  }
+  return {
+    label: "อ้วน (25.0 ขึ้นไป)",
+    statusClass: "status-red",
+    advice: "อยู่ในเกณฑ์อ้วน แนะนำเริ่มจากคาร์ดิโอระดับปานกลางและโยคะเพื่อลดความเสี่ยงต่อข้อต่อ พร้อมคุมแคลอรีอย่างสม่ำเสมอ",
+  };
+}
+
+function getCalorieTip(tdee, bmi) {
+  if (bmi < 18.5) {
+    return "ควรทานประมาณ " + Math.round(tdee + 300).toLocaleString() + " kcal/วัน เพื่อเพิ่มน้ำหนักอย่างถูกวิธี";
+  }
+  if (bmi < 23) {
+    return "รักษาน้ำหนักโดยทานราว " + Math.round(tdee).toLocaleString() + " kcal/วัน";
+  }
+  return "หากต้องการลดน้ำหนัก ทานราว " + Math.round(tdee - 500).toLocaleString() + " kcal/วัน จะลดได้ประมาณ 0.5 กก./สัปดาห์";
+}
