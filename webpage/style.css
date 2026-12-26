@@ -311,6 +311,94 @@ section {
   font-size: 0.98rem;
 }
 
+.card-tagline {
+  margin-top: 0.75rem;
+  color: #E5E5E5;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.card-highlights {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.9rem 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  text-align: left;
+}
+
+.card-highlights li {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-highlights li::before {
+  content: "✓ ";
+  color: var(--neon);
+  font-weight: 700;
+}
+
+.card-suitable {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.card-suitable strong {
+  color: var(--text);
+}
+
+.exercise-card {
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.exercise-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(204, 255, 0, 0.6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 28px rgba(204, 255, 0, 0.12);
+}
+
+.exercise-figure {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #121212;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.exercise-figure svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.exercise-card h3 {
+  margin-bottom: 0.5rem;
+  color: var(--neon);
+  font-size: 1.15rem;
+}
+
+.exercise-muscles {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.exercise-muscles strong {
+  color: var(--text);
+}
+
+.exercise-steps {
+  padding-left: 1.25rem;
+  color: #D4D4D4;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
 .calc-wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -601,6 +689,39 @@ select {
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.4;
+}
+
+.review-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.review-form-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.review-form textarea {
+  padding: 0.7rem 1rem;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.review-form textarea:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.15);
 }
 
 .footer {

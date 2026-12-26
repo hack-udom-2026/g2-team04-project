@@ -142,3 +142,66 @@ function getCalorieTip(tdee, bmi) {
   }
   return "หากต้องการลดน้ำหนัก ทานราว " + Math.round(tdee - 500).toLocaleString() + " kcal/วัน จะลดได้ประมาณ 0.5 กก./สัปดาห์";
 }
+
+const reviewForm = document.getElementById("reviewForm");
+const reviewGrid = document.querySelector(".review-grid");
+
+reviewForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const nameInput = document.getElementById("reviewName");
+  const ratingInput = document.getElementById("reviewRating");
+  const textInput = document.getElementById("reviewText");
+
+  const name = nameInput.value.trim();
+  const rating = Number(ratingInput.value);
+  const text = textInput.value.trim();
+
+  if (name === "" || text === "" || rating < 1 || rating > 5) return;
+
+  const card = document.createElement("article");
+  card.className = "review-card";
+
+  const stars = document.createElement("div");
+  stars.className = "review-stars";
+  stars.textContent = "★".repeat(rating);
+  if (rating < 5) {
+    const dim = document.createElement("span");
+    dim.className = "dim-star";
+    dim.textContent = "★".repeat(5 - rating);
+    stars.appendChild(dim);
+  }
+
+  const reviewText = document.createElement("p");
+  reviewText.className = "review-text";
+  reviewText.textContent = '"' + text + '"';
+
+  const person = document.createElement("div");
+  person.className = "review-person";
+
+  const avatar = document.createElement("span");
+  avatar.className = "avatar";
+  avatar.textContent = name.charAt(0);
+
+  const info = document.createElement("div");
+  const nameEl = document.createElement("p");
+  nameEl.className = "review-name";
+  nameEl.textContent = name;
+  const planEl = document.createElement("p");
+  planEl.className = "review-plan";
+  planEl.textContent = "ผู้ใช้งานทั่วไป";
+
+  info.appendChild(nameEl);
+  info.appendChild(planEl);
+  person.appendChild(avatar);
+  person.appendChild(info);
+
+  card.appendChild(stars);
+  card.appendChild(reviewText);
+  card.appendChild(person);
+
+  reviewGrid.prepend(card);
+
+  reviewForm.reset();
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+});
