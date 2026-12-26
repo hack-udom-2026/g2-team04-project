@@ -102,6 +102,8 @@ calcForm.addEventListener("submit", (event) => {
 
   resultPlaceholder.hidden = true;
   resultCard.hidden = false;
+
+  addItemToApi("คำนวณสุขภาพ: BMI " + bmi.toFixed(1) + " / TDEE " + Math.round(tdee) + " kcal/วัน").catch(() => {});
 });
 
 function getBmiInfo(bmi) {
@@ -276,6 +278,8 @@ function capturePhoto() {
   hideCameraElements();
   foodPreviewImg.src = snapshotCanvas.toDataURL("image/png");
   foodPreviewImg.classList.add("visible");
+
+  addItemToApi("ถ่ายรูปอาหาร").catch(() => {});
 }
 
 function renderMealLogs() {
@@ -305,7 +309,10 @@ function renderMealLogs() {
   dailyTotal.textContent = total.toLocaleString();
 }
 
-startCameraBtn.addEventListener("click", startCamera);
+startCameraBtn.addEventListener("click", () => {
+  addItemToApi("เปิดกล้องสแกนอาหาร").catch(() => {});
+  startCamera();
+});
 capturePhotoBtn.addEventListener("click", capturePhoto);
 
 foodFileInput.addEventListener("change", (event) => {
@@ -339,9 +346,99 @@ calcMealBtn.addEventListener("click", () => {
 
   mealLogs.push({ name: name + " x" + qty, kcal: totalKcal });
   renderMealLogs();
+
+  addItemToApi("คำนวณแคลอรี: " + name + " x" + qty + " = " + totalKcal + " kcal").catch(() => {});
 });
 
 clearLogBtn.addEventListener("click", () => {
   mealLogs.length = 0;
   renderMealLogs();
 });
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const typeCards = document.querySelectorAll(".type-card");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach((btn) => btn.classList.remove("active"));
+    button.classList.add("active");
+    const filter = button.dataset.filter;
+    typeCards.forEach((card) => {
+      const categories = card.dataset.category.split(" ");
+      card.hidden = filter !== "all" && !categories.includes(filter);
+    });
+  });
+});
+
+const itemsList = document.getElementById("itemsList");
+
+function renderItems(items) {
+  itemsList.innerHTML = "";
+
+  if (!items.length) {
+    const empty = document.createElement("li");
+    empty.className = "items-empty";
+    empty.textContent = "ยังไม่มีรายการ";
+    itemsList.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = item.done ? "item-row done" : "item-row";
+
+    const title = document.createElement("span");
+    title.className = "item-title";
+    title.textContent = item.title;
+
+    const status = document.createElement("span");
+    status.className = "item-status";
+    status.textContent = item.done ? "เสร็จแล้ว" : "ยังไม่เสร็จ";
+
+    li.append(title, status);
+    itemsList.appendChild(li);
+  });
+}
+
+const itemForm = document.getElementById("itemForm");
+const itemTitle = document.getElementById("itemTitle");
+
+function loadItems() {
+  fetch("/api/items")
+    .then((response) => response.json())
+    .then((items) => renderItems(items))
+    .catch(() => {
+      itemsList.innerHTML = "";
+      const error = document.createElement("li");
+      error.className = "items-empty";
+      error.textContent = "โหลดรายการไม่สำเร็จ";
+      itemsList.appendChild(error);
+    });
+}
+
+function addItemToApi(title) {
+  return fetch("/api/items", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: title }),
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error("เพิ่มรายการไม่สำเร็จ");
+      return response.json();
+    })
+    .then(() => loadItems());
+}
+
+itemForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const title = itemTitle.value.trim();
+  if (!title) return;
+
+  addItemToApi(title)
+    .then(() => {
+      itemTitle.value = "";
+    })
+    .catch(() => showModal("เพิ่มรายการไม่สำเร็จ", "กรุณาลองใหม่อีกครั้ง"));
+});
+
+loadItems();

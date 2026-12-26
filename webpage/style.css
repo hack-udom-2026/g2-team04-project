@@ -147,16 +147,24 @@ section {
 }
 
 .hero {
-  min-height: 92vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 100px clamp(1rem, 6vw, 5rem) 80px;
+  padding: 100px 20px 60px;
   text-align: center;
-  background:
-    radial-gradient(900px 520px at 80% 35%, rgba(204, 255, 0, 0.12), transparent 65%),
-    radial-gradient(520px 340px at 95% 85%, rgba(204, 255, 0, 0.07), transparent 60%),
-    var(--bg);
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(13, 13, 13, 0.78) 0%,
+      rgba(13, 13, 13, 0.65) 50%,
+      rgba(13, 13, 13, 0.95) 100%
+    ),
+    url("hero-bg.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 .hero-content {
@@ -1196,6 +1204,253 @@ select {
   color: var(--text);
 }
 
+/* === Exercise types section === */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.15rem;
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #CCFF00, #2BFF88 55%, #00E5FF);
+  border-color: transparent;
+  color: #04120A;
+  font-weight: 600;
+  box-shadow: 0 0 22px rgba(204, 255, 0, 0.35);
+}
+
+.types-grid {
+  margin-bottom: 2.5rem;
+}
+
+.type-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.type-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--grad-main);
+}
+
+.type-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #00E5FF, #9B5CFF);
+}
+
+.type-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #FF8A00, #FF2E93);
+}
+
+.type-card:nth-child(4)::before {
+  background: linear-gradient(90deg, #2BFF88, #CCFF00);
+}
+
+.type-card:nth-child(5)::before {
+  background: linear-gradient(90deg, #FF2E93, #FF8A00);
+}
+
+.type-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 229, 255, 0.2);
+}
+
+.type-card[hidden] {
+  display: none;
+}
+
+.type-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.kcal-tag {
+  padding: 0.25rem 0.75rem;
+  background: rgba(204, 255, 0, 0.12);
+  color: var(--neon);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.type-card h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+}
+
+.type-en {
+  margin-bottom: 0.6rem;
+  color: var(--neon);
+  font-size: 0.88rem;
+}
+
+.type-desc {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.detail-box {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 1rem;
+  background: var(--input-bg);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.detail-box strong {
+  color: var(--text);
+}
+
+.table-wrapper {
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.table-wrapper h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.table-wrapper table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-wrapper th {
+  background: var(--input-bg);
+  color: var(--neon);
+  font-weight: 600;
+}
+
+.table-wrapper tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* === API items section === */
+.item-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+}
+
+.item-form input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.items-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--neon);
+  border-radius: 12px;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.item-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--neon);
+  box-shadow: 0 0 24px rgba(204, 255, 0, 0.15);
+}
+
+.item-row.done {
+  border-left-color: var(--cyan);
+}
+
+.item-row.done .item-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.item-status {
+  flex-shrink: 0;
+  padding: 0.25rem 0.7rem;
+  background: rgba(204, 255, 0, 0.12);
+  color: var(--neon);
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.item-row.done .item-status {
+  background: rgba(0, 229, 255, 0.12);
+  color: var(--cyan);
+}
+
+.items-empty {
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+  list-style: none;
+}
+
 /* === Vibrant fitness theme === */
 .navbar {
   background: rgba(10, 10, 14, 0.88);
@@ -1248,11 +1503,6 @@ select {
 }
 
 .hero {
-  background:
-    radial-gradient(720px 460px at 16% 22%, rgba(204, 255, 0, 0.22), transparent 65%),
-    radial-gradient(640px 440px at 88% 28%, rgba(0, 229, 255, 0.2), transparent 65%),
-    radial-gradient(560px 420px at 72% 92%, rgba(255, 46, 147, 0.16), transparent 65%),
-    linear-gradient(160deg, #0E1110 0%, #0B0C13 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -1517,7 +1767,6 @@ select {
   }
 
   .hero {
-    min-height: auto;
     padding-top: 110px;
   }
 
@@ -1554,5 +1803,12 @@ select {
   .result-placeholder,
   .result-card {
     padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    background-attachment: scroll;
+    background-position: 35% center;
   }
 }
