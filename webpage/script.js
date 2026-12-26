@@ -214,3 +214,134 @@ document.querySelectorAll(".btn-toggle").forEach((button) => {
     button.textContent = card.classList.contains("paused") ? "เล่นต่อ" : "หยุดชั่วคราว";
   });
 });
+
+const cameraBoxVideo = document.getElementById("cameraStream");
+const foodPreviewImg = document.getElementById("foodPreview");
+const cameraPlaceholder = document.getElementById("scannerPlaceholder");
+const snapshotCanvas = document.getElementById("snapshotCanvas");
+const startCameraBtn = document.getElementById("startCameraBtn");
+const capturePhotoBtn = document.getElementById("capturePhotoBtn");
+const foodFileInput = document.getElementById("foodFileInput");
+const menuSelect = document.getElementById("menuSelect");
+const qtyInput = document.getElementById("qtyInput");
+const calcMealBtn = document.getElementById("calcMealBtn");
+const mealResultBox = document.getElementById("mealResult");
+const resName = document.getElementById("resName");
+const resKcal = document.getElementById("resKcal");
+const resPro = document.getElementById("resPro");
+const resCarb = document.getElementById("resCarb");
+const resFat = document.getElementById("resFat");
+const logList = document.getElementById("logList");
+const dailyTotal = document.getElementById("dailyTotal");
+const clearLogBtn = document.getElementById("clearLogBtn");
+
+const mealLogs = [];
+let cameraStream = null;
+
+function hideCameraElements() {
+  cameraPlaceholder.classList.add("hidden");
+  cameraBoxVideo.classList.remove("visible");
+  foodPreviewImg.classList.remove("visible");
+}
+
+async function startCamera() {
+  try {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach((track) => track.stop());
+    }
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment" },
+      audio: false,
+    });
+    hideCameraElements();
+    cameraBoxVideo.srcObject = cameraStream;
+    cameraBoxVideo.classList.add("visible");
+  } catch (error) {
+    showModal(
+      "ไม่สามารถเปิดกล้องได้",
+      "กรุณาอนุญาตสิทธิ์กล้อง และเปิดเว็บผ่าน https หรือ localhost แล้วลองอีกครั้ง"
+    );
+  }
+}
+
+function capturePhoto() {
+  if (!cameraStream) {
+    showModal("ยังไม่ได้เปิดกล้อง", "กรุณากดปุ่มเปิดกล้องก่อนถ่ายรูป");
+    return;
+  }
+  if (cameraBoxVideo.videoWidth === 0) return;
+  snapshotCanvas.width = cameraBoxVideo.videoWidth;
+  snapshotCanvas.height = cameraBoxVideo.videoHeight;
+  snapshotCanvas.getContext("2d").drawImage(cameraBoxVideo, 0, 0);
+  hideCameraElements();
+  foodPreviewImg.src = snapshotCanvas.toDataURL("image/png");
+  foodPreviewImg.classList.add("visible");
+}
+
+function renderMealLogs() {
+  logList.innerHTML = "";
+  if (mealLogs.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "log-empty";
+    empty.textContent = "ยังไม่มีรายการอาหารที่บันทึกวันนี้";
+    logList.appendChild(empty);
+    dailyTotal.textContent = "0";
+    return;
+  }
+  let total = 0;
+  mealLogs.forEach((item) => {
+    total += item.kcal;
+    const li = document.createElement("li");
+    li.className = "log-item";
+    const nameSpan = document.createElement("span");
+    nameSpan.textContent = item.name;
+    const kcalSpan = document.createElement("span");
+    kcalSpan.className = "log-kcal";
+    kcalSpan.textContent = item.kcal + " kcal";
+    li.appendChild(nameSpan);
+    li.appendChild(kcalSpan);
+    logList.appendChild(li);
+  });
+  dailyTotal.textContent = total.toLocaleString();
+}
+
+startCameraBtn.addEventListener("click", startCamera);
+capturePhotoBtn.addEventListener("click", capturePhoto);
+
+foodFileInput.addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  hideCameraElements();
+  foodPreviewImg.src = URL.createObjectURL(file);
+  foodPreviewImg.classList.add("visible");
+});
+
+calcMealBtn.addEventListener("click", () => {
+  const option = menuSelect.options[menuSelect.selectedIndex];
+  const [kcal, protein, carb, fat] = option.value.split("|").map(Number);
+  const qty = Number(qtyInput.value);
+
+  if (!Number.isFinite(qty) || qty <= 0) {
+    showModal("จำนวนไม่ถูกต้อง", "กรุณากรอกจำนวนเป็นตัวเลขมากกว่า 0");
+    return;
+  }
+
+  const round1 = (value) => Math.round(value * 10) / 10;
+  const totalKcal = Math.round(kcal * qty);
+  const name = option.textContent;
+
+  resName.textContent = name;
+  resKcal.textContent = totalKcal;
+  resPro.textContent = round1(protein * qty) + " g";
+  resCarb.textContent = round1(carb * qty) + " g";
+  resFat.textContent = round1(fat * qty) + " g";
+  mealResultBox.hidden = false;
+
+  mealLogs.push({ name: name + " x" + qty, kcal: totalKcal });
+  renderMealLogs();
+});
+
+clearLogBtn.addEventListener("click", () => {
+  mealLogs.length = 0;
+  renderMealLogs();
+});

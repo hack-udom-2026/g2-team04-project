@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FIT LIFE | ปลดล็อกศักยภาพร่างกาย สร้างหุ่นในฝันใน 30 วัน</title>
-  <meta name="description" content="FIT LIFE — โปรแกรมออกกำลังกายและโภชนาการที่ออกแบบมาเพื่อคนไทยโดยเฉพาะ เล่นได้ทั้งที่บ้านและยิม พร้อมเครื่องคำนวณค่า BMI และ TDEE ฟรี">
+  <title>FIT LIFE | โปรแกรมออกกำลังกายและคำนวณสุขภาพฟรี 100%</title>
+  <meta name="description" content="FIT LIFE — แหล่งรวมโปรแกรมออกกำลังกาย ท่าฝึกพร้อมภาพเคลื่อนไหวสาธิต และเครื่องมือคำนวณสุขภาพสำหรับคนไทย ใช้งานฟรีไม่มีค่าใช้จ่าย">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 46 C16 36 8 28 8 19 C8 12 13 8 19 8 C24 8 28 10 32 15 C36 10 40 8 45 8 C51 8 56 12 56 19 C56 28 48 36 32 46 Z' fill='%23CCFF00'/%3E%3Cpath d='M4 26 H20 L25 16 L33 36 L40 26 H60' stroke='%230D0D0D' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
     <ul class="nav-menu" id="navMenu">
       <li><a href="#home">หน้าแรก</a></li>
       <li><a href="#programs">โปรแกรมฝึก</a></li>
-      <li><a href="#calculator">คำนวณสุขภาพ</a></li>
+      <li><a href="#calculator">คำนวณ BMI &amp; แคลอรี</a></li>
       <li><a href="#exercises">ท่าออกกำลังกาย</a></li>
       <li><a href="#reviews">รีวิว</a></li>
       <li><button class="btn btn-primary btn-small" id="trialButton">ทดลองเล่นฟรี 7 วัน</button></li>
@@ -29,18 +29,18 @@
   <header class="hero" id="home">
     <div class="hero-content">
       <p class="hero-badge">แพลตฟอร์มฟิตเนสออนไลน์สำหรับคนไทย</p>
-      <h1>ปลดล็อกศักยภาพร่างกาย<br><span class="neon-text">สร้างหุ่นในฝันใน 30 วัน</span></h1>
-      <p class="hero-sub">โปรแกรมออกกำลังกายและโภชนาการที่ออกแบบมาเพื่อคนไทยโดยเฉพาะ เล่นได้ทั้งที่บ้านและยิม</p>
+      <h1>ปลดล็อกศักยภาพร่างกาย<br><span class="neon-text">สร้างหุ่นในฝัน ฟรี 100%</span></h1>
+      <p class="hero-sub">แหล่งรวมโปรแกรมออกกำลังกาย ท่าฝึกพร้อมภาพเคลื่อนไหวสาธิต และเครื่องมือคำนวณสุขภาพสำหรับคนไทย ใช้งานฟรีไม่มีค่าใช้จ่าย</p>
       <div class="hero-buttons">
-        <a href="#pricing" class="btn btn-primary">เริ่มต้นใช้งานฟรี</a>
-        <a href="#calculator" class="btn btn-ghost">คำนวณค่า BMI ของคุณ</a>
+        <a href="#programs" class="btn btn-primary">เลือกโปรแกรมฝึกฟรี</a>
+        <a href="#calculator" class="btn btn-ghost">คำนวณ BMI &amp; แคลอรี</a>
       </div>
     </div>
   </header>
 
   <section id="programs">
     <h2 class="section-title">โปรแกรมการออกกำลังกาย</h2>
-    <p class="section-sub">เลือกโปรแกรมที่เหมาะกับเป้าหมาย สลับได้ทุกเมื่อ ไม่มีอุปกรณ์ก็เริ่มได้</p>
+    <p class="section-sub">เลือกโปรแกรมที่ตรงกับเป้าหมายของคุณ ฝึกได้ทั้งที่บ้านและยิม</p>
     <div class="card-grid">
 
       <article class="program-card">
@@ -304,6 +304,74 @@
           <span id="statusText">-</span>
         </div>
         <p class="result-advice" id="adviceText">-</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="food-scanner">
+    <h2 class="section-title">สแกนแคลอรีอาหาร (SnapCal TH)</h2>
+    <p class="section-sub">ถ่ายรูปมื้ออาหาร &amp; คำนวณแคลอรีพร้อมบันทึกประจำวัน</p>
+    <div class="scanner-grid">
+
+      <div class="scanner-card">
+        <div class="camera-box">
+          <div id="scannerPlaceholder" class="camera-placeholder">กด "เปิดกล้อง" เพื่อถ่ายรูปอาหาร หรืออัปโหลดภาพจากเครื่อง</div>
+          <video id="cameraStream" autoplay playsinline muted></video>
+          <img id="foodPreview" alt="ภาพมื้ออาหาร">
+          <canvas id="snapshotCanvas" hidden></canvas>
+        </div>
+        <div class="scanner-buttons">
+          <button type="button" class="btn btn-ghost" id="startCameraBtn">เปิดกล้อง</button>
+          <button type="button" class="btn btn-primary" id="capturePhotoBtn">ถ่ายรูป</button>
+        </div>
+        <label class="upload-label" for="foodFileInput">หรือเลือกรูปอาหารจากอัลบั้ม</label>
+        <input type="file" id="foodFileInput" accept="image/*" hidden>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="menuSelect">เลือกเมนูอาหาร</label>
+            <select id="menuSelect">
+              <option value="598|28|65|24">ข้าวมันไก่ต้ม (1 จาน)</option>
+              <option value="630|25|68|28">ข้าวกะเพราไก่ไข่ดาว (1 จาน)</option>
+              <option value="350|24|45|8">ก๋วยเตี๋ยวน้ำใสหมูชิ้น (1 ชาม)</option>
+              <option value="420|35|48|9">อกไก่ย่าง + ข้าวกล้อง (1 กล่อง)</option>
+              <option value="120|8|15|3">ส้มตำไทย (1 จาน)</option>
+              <option value="545|22|56|26">ผัดไทยกุ้งสด (1 จาน)</option>
+              <option value="330|14|46|10">โจ๊กหมูใส่ไข่ (1 ชาม)</option>
+              <option value="150|12|2|10">ไข่ต้ม (2 ฟอง)</option>
+              <option value="320|4|52|10">ชานมไข่มุก (1 แก้ว)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="qtyInput">จำนวน (จาน/หน่วย)</label>
+            <input type="number" id="qtyInput" value="1" min="0.5" step="0.5">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="calcMealBtn">คำนวณแคลอรี &amp; บันทึกมื้อนี้</button>
+        <div id="mealResult" class="scanner-result" hidden>
+          <div class="scanner-result-header">
+            <strong id="resName">ชื่อเมนู</strong>
+            <span class="kcal-badge"><span id="resKcal">0</span> kcal</span>
+          </div>
+          <div class="macro-grid">
+            <div class="macro-item"><span>โปรตีน</span><strong id="resPro">0 g</strong></div>
+            <div class="macro-item"><span>คาร์บ</span><strong id="resCarb">0 g</strong></div>
+            <div class="macro-item"><span>ไขมัน</span><strong id="resFat">0 g</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scanner-card">
+        <div class="scanner-log-header">
+          <div>
+            <strong>สรุปพลังงานวันนี้:</strong>
+            <span class="kcal-total"><span id="dailyTotal">0</span> kcal</span>
+          </div>
+          <button type="button" class="btn-clear" id="clearLogBtn">ล้างรายการ</button>
+        </div>
+        <ul id="logList" class="log-list">
+          <li class="log-empty">ยังไม่มีรายการอาหารที่บันทึกวันนี้</li>
+        </ul>
       </div>
 
     </div>
