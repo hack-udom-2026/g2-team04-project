@@ -205,3 +205,12 @@ reviewForm.addEventListener("submit", (event) => {
   reviewForm.reset();
   card.scrollIntoView({ behavior: "smooth", block: "center" });
 });
+
+document.querySelectorAll(".btn-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".demo-card");
+    if (!card) return;
+    card.classList.toggle("paused");
+    button.textContent = card.classList.contains("paused") ? "เล่นต่อ" : "หยุดชั่วคราว";
+  });
+});

@@ -399,6 +399,127 @@ section {
   line-height: 1.7;
 }
 
+.demo-card {
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.demo-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(204, 255, 0, 0.6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 28px rgba(204, 255, 0, 0.12);
+}
+
+.video-box {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #121212;
+  border-radius: 10px;
+}
+
+.video-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.live-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(204, 255, 0, 0.15);
+  color: var(--neon);
+  font-size: 0.75rem;
+}
+
+.demo-card h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.15rem;
+}
+
+.demo-card p {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.btn-toggle {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #262626;
+  color: var(--neon);
+  border: 1px solid var(--neon);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-toggle:hover {
+  background: var(--neon-soft);
+  transform: translateY(-2px);
+}
+
+@keyframes squatMotion {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(22px); }
+}
+
+.anim-squat {
+  animation: squatMotion 2.4s ease-in-out infinite;
+}
+
+@keyframes jumpMotion {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes armWaveLeft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(110deg); }
+}
+
+@keyframes armWaveRight {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-110deg); }
+}
+
+.anim-jump {
+  animation: jumpMotion 1.2s ease-in-out infinite;
+}
+
+.arm-l {
+  transform-origin: 80px 52px;
+  animation: armWaveLeft 1.2s ease-in-out infinite;
+}
+
+.arm-r {
+  transform-origin: 80px 52px;
+  animation: armWaveRight 1.2s ease-in-out infinite;
+}
+
+@keyframes pushupMotion {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.anim-pushup {
+  transform-origin: 30px 115px;
+  animation: pushupMotion 2.2s ease-in-out infinite;
+}
+
+.paused * {
+  animation-play-state: paused !important;
+}
+
 .calc-wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
